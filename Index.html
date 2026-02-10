@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine 💘</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url("Background.jpg") no-repeat center center/cover;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: -1;
+    }
+
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      width: 350px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      color: #ff4d6d;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 10px;
+      margin: 10px 0;
+    }
+
+    .buttons {
+      margin-top: 20px;
+      position: relative;
+      height: 120px;
+    }
+
+    button {
+      padding: 12px 22px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+      transition: transform 0.3s;
+    }
+
+    #noBtn {
+      background-color: #aaa;
+      color: white;
+      position: absolute;
+      left: 120px;
+      top: 50px;
+      transition: transform 0.2s;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>💖 Will You Be My Valentine? 💖</h1>
+
+    <!-- Pictures -->
+    <img src="Photo1.jpg" alt="Our Photo">
+    <img src="Photo2.jpg" alt="Cute Memory">
+
+    <div class="buttons">
+      <button id="yesBtn">YES 💘</button>
+      <button id="noBtn">NO 😢</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    let yesScale = 1;
+    let noScale = 1;
+
+    noBtn.addEventListener("click", () => {
+      // Random teleport position
+      const x = Math.random() * 250;
+      const y = Math.random() * 80;
+
+      // Shrink NO
+      noScale -= 0.1;
+      if (noScale < 0.3) noScale = 0.3;
+
+      noBtn.style.transform = `translate(${x}px, ${y}px) scale(${noScale})`;
+
+      // Grow YES
+      yesScale += 0.2;
+      yesBtn.style.transform = `scale(${yesScale})`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      alert("YAY! 💖 I knew it! Happy Valentine’s! 🥰");
+    });
+  </script>
+
+</body>
+</html>
